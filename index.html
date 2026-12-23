@@ -58,11 +58,11 @@
     }
     .info-group {
       flex: 2;
-      min-width: 200px;
+      min-width: 220px;
     }
     .info-group.class-group {
       flex: 1;
-      min-width: 100px;
+      min-width: 130px;
     }
     label {
       display: block;
@@ -70,18 +70,24 @@
       margin-bottom: 6px;
       font-size: 0.95rem;
     }
-    input[type="text"], textarea {
+    select, input[type="text"], textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid var(--border);
       border-radius: 8px;
       font-size: 1rem;
+      background-color: #fff;
+      color: var(--text);
       outline: none;
       transition: 0.2s;
     }
-    input[type="text"]:focus, textarea:focus {
+    select:focus, input[type="text"]:focus, textarea:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(224, 99, 119, 0.15);
+    }
+    #customNameWrap {
+      margin-top: 8px;
+      display: none;
     }
     .section-title {
       background: #fce8ec;
@@ -111,8 +117,7 @@
     }
     tr:nth-child(even) { background-color: #fffafb; }
     .q-num { font-weight: 700; color: #555; width: 22%; }
-    
-    /* Custom Radio Buttons dạng vòng tròn A B C D */
+
     .option-label {
       display: inline-flex;
       align-items: center;
@@ -175,12 +180,30 @@
   <form id="answerForm">
     <div class="info-row">
       <div class="info-group">
-        <label for="fullname">Họ và tên:</label>
-        <input type="text" id="fullname" required placeholder="Nhập đầy đủ họ và tên...">
+        <label for="fullnameSelect">Họ và tên:</label>
+        <select id="fullnameSelect" required>
+          <option value="">-- Chọn họ và tên --</option>
+        </select>
+        <div id="customNameWrap">
+          <input type="text" id="customNameInput" placeholder="Nhập họ và tên học sinh...">
+        </div>
       </div>
+
       <div class="info-group class-group">
         <label for="classname">Lớp:</label>
-        <input type="text" id="classname" required placeholder="VD: 12A1">
+        <select id="classname" required>
+          <option value="">-- Chọn lớp --</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12A">12A</option>
+          <option value="12B">12B</option>
+          <option value="12C">12C</option>
+          <option value="TOEIC">TOEIC</option>
+          <option value="IELTS">IELTS</option>
+          <option value="AVGT">AVGT</option>
+
+        </select>
       </div>
     </div>
 
@@ -207,48 +230,153 @@
 </div>
 
 <script>
-  // CẤU HÌNH CỦA THẦY KẾT
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaA4XVOg4MyuO5kjxJImTKKIhVQyWvf7T4a5ryUPPYQZxF-1_WZUdbpmd1O20KZeKH/exec";
-  const TOTAL_QUESTIONS = 40; // Đổi số câu trắc nghiệm tại đây
+  const SCRIPT_URL = "DÁN_LINK_WEB_APP_VÀO_ĐÂY";
+  const TOTAL_QUESTIONS = 40;
 
-  // Tự động tạo bảng câu hỏi A B C D
+  const STUDENT_NAMES = [
+    "Hoài An",
+    "Trường Nhật",
+    "Minh Tâm",
+    "Huỳnh Hồ Nguyên Khang",
+    "Lê Trương Hồng Đăng (Bưởi)",
+    "Nguyễn Tấn Hoàng Minh",
+    "Lê Bảo Uyên",
+    "Sử Phương Uyên",
+    "Ngọc",
+    "Nhi",
+    "Nguyễn Hoàng Bảo Nguyên",
+    "Nguyễn Quốc Long",
+    "Nguyễn Hữu Gia Huy",
+    "Huỳnh Phạm Gia Huy",
+    "Phan Văn Hoàng Lâm",
+    "Trần Bảo Uyên",
+    "Hà Thúc Trường Sơn",
+    "Phan Thanh Phát",
+    "Hà Bình Anh",
+    "Vũ Xuân Gia Bảo",
+    "Võ Bảo Gia",
+    "Nguyễn Trần Ngọc Hân",
+    "Thân Võ Anh Khôi",
+    "Sử Duy Tâm",
+    "Phan Nguyên Khánh",
+    "Nguyễn Ngọc Hà Thy",
+    "Hoàng Vũ Bảo Ngọc",
+    "Nguyễn Trần Tường Vy",
+    "Nguyễn Bảo Châu",
+    "Võ Thuỳ Bình Nguyên",
+    "Hoàng Việt Hưng",
+    "Hoàng Gia Bảo",
+    "Hồ Trọng Tân Tài",
+    "Lê Văn Tuấn Anh",
+    "Phạm Minh Tuấn",
+    "Võ Xuân Lộc",
+    "Mai Ngọc Hân",
+    "Trần Minh Hoàng",
+    "Đoàn Minh Phát",
+    "Lâm Thảo Nhung",
+    "Phạm Thị Diệu",
+    "Lê Quỳnh Như",
+    "Huỳnh Ngọc Hưng",
+    "Nguyễn Viết Thiện",
+    "Võ Lê Tố Trinh",
+    "Như Quỳnh",
+    "Thành Sơn"
+  ];
+
+  function normalizeVi(str) {
+    return str
+      .replace(/Đ/g, "D")
+      .replace(/đ/g, "d")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim()
+      .toUpperCase();
+  }
+
+  // Khóa xếp hạng: [tên gọi (từ cuối), toàn bộ họ tên không dấu]
+  function getSortKey(fullName) {
+    const cleaned = fullName.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    const parts = cleaned.split(" ");
+    const givenName = parts[parts.length - 1] || cleaned;
+    return {
+      given: normalizeVi(givenName),
+      full: normalizeVi(cleaned)
+    };
+  }
+
+  const nameSelect = document.getElementById("fullnameSelect");
+  const customNameWrap = document.getElementById("customNameWrap");
+  const customNameInput = document.getElementById("customNameInput");
+
+  const sortedNames = [...STUDENT_NAMES].sort((a, b) => {
+    const ka = getSortKey(a);
+    const kb = getSortKey(b);
+    if (ka.given !== kb.given) return ka.given.localeCompare(kb.given, "en");
+    if (ka.full !== kb.full) return ka.full.localeCompare(kb.full, "en");
+    return a.localeCompare(b, "vi");
+  });
+
+  sortedNames.forEach(name => {
+    const opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = name;
+    nameSelect.appendChild(opt);
+  });
+
+  const otherOpt = document.createElement("option");
+  otherOpt.value = "__OTHER__";
+  otherOpt.textContent = "Khác (nhập tên khác)...";
+  nameSelect.appendChild(otherOpt);
+
+  nameSelect.addEventListener("change", () => {
+    const isOther = nameSelect.value === "__OTHER__";
+    customNameWrap.style.display = isOther ? "block" : "none";
+    customNameInput.required = isOther;
+    if (!isOther) customNameInput.value = "";
+  });
+
   const tbody = document.getElementById("mcqBody");
   for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
     const tr = document.createElement("tr");
     tr.innerHTML = `
       <td class="q-num">Câu ${i}</td>
-      ${['A', 'B', 'C', 'D'].map(opt => `
+      ${["A", "B", "C", "D"].map(opt => `
         <td>
           <input type="radio" id="q${i}_${opt}" name="q${i}" value="${opt}">
           <label class="option-label" for="q${i}_${opt}">${opt}</label>
         </td>
-      `).join('')}
+      `).join("")}
     `;
     tbody.appendChild(tr);
   }
 
-  // Xử lý khi học sinh ấn Nộp bài
   document.getElementById("answerForm").addEventListener("submit", function(e) {
     e.preventDefault();
-    
+
     const btn = document.getElementById("submitBtn");
     const status = document.getElementById("status");
-    const fullname = document.getElementById("fullname").value.trim();
-    const classname = document.getElementById("classname").value.trim();
+    const selectedName = nameSelect.value;
+    const fullname = selectedName === "__OTHER__" ? customNameInput.value.trim() : selectedName;
+    const classname = document.getElementById("classname").value;
     const essay = document.getElementById("essay").value.trim();
 
-    // Gom đáp án trắc nghiệm thành dạng: 1A, 2B, 3-, ...
-    let mcqList = [];
+    if (!fullname || !classname) {
+      status.textContent = "❌ Vui lòng chọn đầy đủ Họ và tên và Lớp.";
+      status.className = "error";
+      return;
+    }
+
+    const mcqList = [];
     for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
       const checked = document.querySelector(`input[name="q${i}"]:checked`);
-      mcqList.push(`${i}${checked ? checked.value : '-'}`);
+      mcqList.push(`${i}${checked ? checked.value : "-"}`);
     }
 
     const payload = {
-      fullname: fullname,
-      classname: classname,
+      fullname,
+      classname,
       mcq: mcqList.join(" | "),
-      essay: essay
+      essay
     };
 
     btn.disabled = true;
@@ -257,7 +385,7 @@
 
     fetch(SCRIPT_URL, {
       method: "POST",
-      mode: "no-cors", // Tránh lỗi CORS khi gửi từ GitHub Pages
+      mode: "no-cors",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     })
@@ -265,8 +393,6 @@
       status.textContent = "✅ Đã nộp bài thành công! Cảm ơn em.";
       status.className = "success";
       btn.textContent = "ĐÃ NỘP BÀI";
-      // Không reset form ngay để HS yên tâm nhìn lại đáp án, hoặc mở comment dưới để xóa trắng:
-      // document.getElementById("answerForm").reset();
     })
     .catch(() => {
       status.textContent = "❌ Lỗi kết nối, vui lòng bấm Nộp lại!";
