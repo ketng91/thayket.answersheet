@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phiếu điền đáp án - Lớp Anh thầy Kết</title>
+  <style>
+    :root {
+      --bg: #fff5f5;
+      --card: #ffffff;
+      --primary: #e06377;
+      --primary-hover: #c84e62;
+      --accent: #a8d8b9;
+      --text: #3d3436;
+      --border: #f0d6da;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(224, 99, 119, 0.12);
+      border: 2px solid var(--border);
+    }
+    header {
+      text-align: center;
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.5rem;
+      text-transform: uppercase;
+    }
+    header p {
+      margin: 6px 0 0;
+      font-weight: 600;
+      color: #6b8e78;
+      font-size: 1.1rem;
+    }
+    .info-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .info-group {
+      flex: 2;
+      min-width: 200px;
+    }
+    .info-group.class-group {
+      flex: 1;
+      min-width: 100px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(224, 99, 119, 0.15);
+    }
+    .section-title {
+      background: #fce8ec;
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin: 20px 0 12px;
+      font-size: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+    th, td {
+      text-align: center;
+      padding: 8px 4px;
+      border-bottom: 1px solid #f7e6e9;
+    }
+    th {
+      background-color: #fff0f2;
+      color: var(--primary);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+    tr:nth-child(even) { background-color: #fffafb; }
+    .q-num { font-weight: 700; color: #555; width: 22%; }
+    
+    /* Custom Radio Buttons dạng vòng tròn A B C D */
+    .option-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #d9b8be;
+      cursor: pointer;
+      font-weight: 600;
+      color: #666;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    input[type="radio"] { display: none; }
+    input[type="radio"]:checked + .option-label {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      transform: scale(1.08);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: 0.2s;
+    }
+    .btn-submit:hover { background-color: var(--primary-hover); }
+    .btn-submit:disabled { background-color: #ccc; cursor: not-allowed; }
+    #status {
+      text-align: center;
+      margin-top: 14px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .success { color: #2e7d32; }
+    .error { color: #c62828; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Phiếu điền đáp án bài thi</h1>
+    <p>Lớp Anh thầy Kết</p>
+  </header>
+
+  <form id="answerForm">
+    <div class="info-row">
+      <div class="info-group">
+        <label for="fullname">Họ và tên:</label>
+        <input type="text" id="fullname" required placeholder="Nhập đầy đủ họ và tên...">
+      </div>
+      <div class="info-group class-group">
+        <label for="classname">Lớp:</label>
+        <input type="text" id="classname" required placeholder="VD: 12A1">
+      </div>
+    </div>
+
+    <div class="section-title">PHẦN 1: TRẮC NGHIỆM (Chọn 1 đáp án mỗi câu)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>A</th>
+          <th>B</th>
+          <th>C</th>
+          <th>D</th>
+        </tr>
+      </thead>
+      <tbody id="mcqBody"></tbody>
+    </table>
+
+    <div class="section-title">PHẦN 2: TỰ LUẬN (Điền câu trả lời vào ô bên dưới)</div>
+    <textarea id="essay" placeholder="Ví dụ:&#10;41. ...&#10;42. ...&#10;43. ..."></textarea>
+
+    <button type="submit" class="btn-submit" id="submitBtn">NỘP BÀI</button>
+    <div id="status"></div>
+  </form>
+</div>
+
+<script>
+  // CẤU HÌNH CỦA THẦY KẾT
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaA4XVOg4MyuO5kjxJImTKKIhVQyWvf7T4a5ryUPPYQZxF-1_WZUdbpmd1O20KZeKH/exec";
+  const TOTAL_QUESTIONS = 40; // Đổi số câu trắc nghiệm tại đây
+
+  // Tự động tạo bảng câu hỏi A B C D
+  const tbody = document.getElementById("mcqBody");
+  for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="q-num">Câu ${i}</td>
+      ${['A', 'B', 'C', 'D'].map(opt => `
+        <td>
+          <input type="radio" id="q${i}_${opt}" name="q${i}" value="${opt}">
+          <label class="option-label" for="q${i}_${opt}">${opt}</label>
+        </td>
+      `).join('')}
+    `;
+    tbody.appendChild(tr);
+  }
+
+  // Xử lý khi học sinh ấn Nộp bài
+  document.getElementById("answerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    
+    const btn = document.getElementById("submitBtn");
+    const status = document.getElementById("status");
+    const fullname = document.getElementById("fullname").value.trim();
+    const classname = document.getElementById("classname").value.trim();
+    const essay = document.getElementById("essay").value.trim();
+
+    // Gom đáp án trắc nghiệm thành dạng: 1A, 2B, 3-, ...
+    let mcqList = [];
+    for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+      const checked = document.querySelector(`input[name="q${i}"]:checked`);
+      mcqList.push(`${i}${checked ? checked.value : '-'}`);
+    }
+
+    const payload = {
+      fullname: fullname,
+      classname: classname,
+      mcq: mcqList.join(" | "),
+      essay: essay
+    };
+
+    btn.disabled = true;
+    btn.textContent = "Đang gửi bài...";
+    status.textContent = "";
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors", // Tránh lỗi CORS khi gửi từ GitHub Pages
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      status.textContent = "✅ Đã nộp bài thành công! Cảm ơn em.";
+      status.className = "success";
+      btn.textContent = "ĐÃ NỘP BÀI";
+      // Không reset form ngay để HS yên tâm nhìn lại đáp án, hoặc mở comment dưới để xóa trắng:
+      // document.getElementById("answerForm").reset();
+    })
+    .catch(() => {
+      status.textContent = "❌ Lỗi kết nối, vui lòng bấm Nộp lại!";
+      status.className = "error";
+      btn.disabled = false;
+      btn.textContent = "NỘP BÀI";
+    });
+  });
+</script>
+
+</body>
+</html>
